@@ -100,7 +100,7 @@ However, we need to preserve our old ones because we still need them in order to
 +    SECOND_OPTION = 2
 +
 +
-+class DateEnum(date, models.Choices):
++class NewDateEnum(date, models.Choices):
 +    START = 2020, 1, 1, 'Start'
 +    END = 2021, 1, 1, 'End'
 +
