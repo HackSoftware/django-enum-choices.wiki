@@ -8,10 +8,11 @@ https://docs.djangoproject.com/en/3.1/ref/models/fields/#enumeration-types
 Let's take this example setup with using `django-enum-choices`:
 
 ```python
-# enums.py
 from enum import Enum
 from datetime import date
 
+from django.db import models
+from django_enum_choices.fields import EnumChoiceField
 
 class StringEnum(Enum):
     FIRST_OPTION = 'First Option'
@@ -26,14 +27,7 @@ class IntEnum(Enum):
 class DateEnum(Enum):
     START = date(2020, 1, 1)
     END = date(2021, 1, 1)
-```
 
-```python
-# models.py
-from django.db import models
-from django_enum_choices.fields import EnumChoiceField
-
-from .enums import StringEnum, IntEnum, DateEnum
 
 
 class CustomModel(models.Model):
@@ -54,7 +48,6 @@ class CustomModel(models.Model):
         blank=True,
         null=True
     )
-
 ```
 
 When using Django 3 we will want to migrate each `EnumChoiceField` to it's corresponding `django.db.models` field type while preserving the data we currently have:
