@@ -328,7 +328,7 @@ If that's the case, depending on the approach you've taken from the docs (https:
 
 - If you've defined your `list_filter` fields with the `EnumChoiceListFilter` class, simply remove it and take the field name out of the tuple:
 
-```
+```diff
  @admin.register(MyModel)
  class MyModelAdmin(admin.ModelAdmin):
 -    list_filter = [(
