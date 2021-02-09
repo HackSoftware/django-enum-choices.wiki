@@ -8,6 +8,8 @@ https://docs.djangoproject.com/en/3.1/ref/models/fields/#enumeration-types
 Let's take this example setup with using `django-enum-choices`:
 
 ```python
+# models.py
+
 from enum import Enum
 from datetime import date
 
