@@ -148,7 +148,8 @@ However, we need to preserve our old ones because we still need them in order to
 
 
 ### Step 2: Migrating the data from the old fields to the new
-
+**Now we'll need to create an empty migration, which we'll use for running our custom migration code.**
+**This process is thoroughly explained by [Django's documentation on data migraions](https://docs.djangoproject.com/en/3.1/topics/migrations/#data-migrations), but you can also follow the steps below:**
 **Run `python manage.py makemigrations enum_playground --empty`. Replace `enum_playground` with the name of your app.**
 **Note: If you have multiple apps with models, which contain `EnumChoiceField`, you can either create multiple migrations or load all the models in a single migration.**
 
