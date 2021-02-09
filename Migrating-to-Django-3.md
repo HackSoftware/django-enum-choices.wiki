@@ -66,11 +66,6 @@ First, we need to define our new enumeration types in `enums.py`.
 However, we need to preserve our old ones because we still need them in order to transfer our existing data into the new model fields.
 
 ```diff
-diff --git models.py new_models.py
-index e3b1819c311f2ae943f39fa27b3da3e540aa390c..9e2eeae6ebe53633743d00ee3e7e43a47c367201 100644
---- models.py
-+++ new_models.py
-@@ -1,42 +1,76 @@
  # models.py
  
  from enum import Enum
@@ -79,7 +74,7 @@ index e3b1819c311f2ae943f39fa27b3da3e540aa390c..9e2eeae6ebe53633743d00ee3e7e43a4
  from django.db import models
  from django_enum_choices.fields import EnumChoiceField
  
-+
+
  class StringEnum(Enum):
      FIRST_OPTION = 'First Option'
      SECOND_OPTION = 'Second Option'
