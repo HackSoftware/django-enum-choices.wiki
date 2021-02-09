@@ -65,13 +65,15 @@ date_enum -> DateField
 First, we need to define our new enumeration types in `enums.py`.
 However, we need to preserve our old ones because we still need them in order to transfer our existing data into the new model fields.
 
-```python
-# enums.py
+```diff
+# models.py
 
 from enum import Enum
 from datetime import date
 
 from django.db import models
+from django_enum_choices.fields import EnumChoiceField
+
 
 class StringEnum(Enum):
     FIRST_OPTION = 'First Option'
@@ -86,30 +88,21 @@ class IntEnum(Enum):
 class DateEnum(Enum):
     START = date(2020, 1, 1)
     END = date(2021, 1, 1)
++
++
++class NewStringEnum(models.TextChoices):
++    FIRST_OPTION = 'First Option'
++    SECOND_OPTION = 'Second Option'
 
 
-class NewStringEnum(models.TextChoices):
-    FIRST_OPTION = 'First Option'
-    SECOND_OPTION = 'Second Option'
-
-
-class NewIntEnum(models.IntegerChoices):
-    FIRST_OPTION = 1
-    SECOND_OPTION = 2
-
-
-class DateEnum(date, models.Choices):
-    START = 2020, 1, 1, 'Start'
-    END = 2021, 1, 1, 'End'
-```
-
-```python
-# models.py
-
-from django.db import models
-from django_enum_choices.fields import EnumChoiceField
-
-from .enums import StringEnum, IntEnum, DateEnum, NewStringEnum, NewIntEnum, NewDateEnum
++class NewIntEnum(models.IntegerChoices):
++    FIRST_OPTION = 1
++    SECOND_OPTION = 2
++
++
++class NewDateEnum(date, models.Choices):
++    START = 2020, 1, 1, 'Start'
++    END = 2021, 1, 1, 'End'
 
 
 class CustomModel(models.Model):
@@ -131,24 +124,24 @@ class CustomModel(models.Model):
         null=True
     )
 
-    new_string_enum = models.CharField(
-        max_length=13,
-        choices=NewStringEnum.choices,
-        blank=True,
-        null=True
-    )
-
-    new_int_enum = models.IntegerField(
-        choices=NewIntEnum.choices,
-        blank=True,
-        null=True
-    )
-
-    new_date_enum = models.DateField(
-        choices=NewDateEnum.choices,
-        blank=True,
-        null=True
-    )
++    new_string_enum = models.CharField(
++        max_length=13,
++        choices=NewStringEnum.choices,
++        blank=True,
++        null=True
++    )
++
++    new_int_enum = models.IntegerField(
++        choices=NewIntEnum.choices,
++        blank=True,
++        null=True
++    )
++
++    new_date_enum = models.DateField(
++        choices=NewDateEnum.choices,
++        blank=True,
++        null=True
++    )
 ```
 
 **Run `python manage.py makemigrations` and `python manage.py migrate` to apply the changes to the models.**
