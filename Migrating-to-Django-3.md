@@ -224,56 +224,89 @@ class Migration(migrations.Migration):
 
 **Run `python manage.py migrate` to execute the data migration. Doing this NOW is important, because we're going to change the names of the enumeration classes later on and this migration won't be able to find them after we do that.**
 
-### Step 3: Cleaning up the state of `models.py` and `enums.py`
-```python
-# enums.py
-
-from datetime import date
-
-from django.db import models
-
-class StringEnum(models.TextChoices):
-    FIRST_OPTION = 'First Option'
-    SECOND_OPTION = 'Second Option'
-
-
-class IntEnum(models.IntegerChoices):
-    FIRST_OPTION = 1
-    SECOND_OPTION = 2
-
-
-class DateEnum(date, models.Choices):
-    START = 2020, 1, 1, 'Start'
-    END = 2021, 1, 1, 'End'
-```
-
-```python
-# models.py
-
-from django.db import models
-
-from .enums import StringEnum, IntEnum, DateEnum
-
-
-class CustomModel(models.Model):
-    new_string_enum = models.CharField(
-        max_length=13,
-        choices=StringEnum.choices,
-        blank=True,
-        null=True
-    )
-
-    new_int_enum = models.IntegerField(
-        choices=IntEnum.choices,
-        blank=True,
-        null=True
-    )
-
-    new_date_enum = models.DateField(
-        choices=DateEnum.choices,
-        blank=True,
-        null=True
-    )
+### Step 3: Cleaning up the state of `models.py`
+```diff
+ # models.py
+ 
+-from enum import Enum
+ from datetime import date
+ 
+ from django.db import models
+-from django_enum_choices.fields import EnumChoiceField
+ 
+-
+-class StringEnum(Enum):
+-    FIRST_OPTION = 'First Option'
+-    SECOND_OPTION = 'Second Option'
+-
+-
+-class IntEnum(Enum):
+-    FIRST_OPTION = 1
+-    SECOND_OPTION = 2
+-
+-
+-class DateEnum(Enum):
+-    START = date(2020, 1, 1)
+-    END = date(2021, 1, 1)
+-
+-
+-class NewStringEnum(models.TextChoices):
++class StringEnum(models.TextChoices):
+     FIRST_OPTION = 'First Option'
+     SECOND_OPTION = 'Second Option'
+ 
+ 
+-class NewIntEnum(models.IntegerChoices):
++class IntEnum(models.IntegerChoices):
+     FIRST_OPTION = 1
+     SECOND_OPTION = 2
+ 
+ 
+ class DateEnum(date, models.Choices):
+     START = 2020, 1, 1, 'Start'
+     END = 2021, 1, 1, 'End'
+ 
+ 
+ class CustomModel(models.Model):
+-    string_enum = EnumChoiceField(
+-        StringEnum,
+-        blank=True,
+-        null=True
+-    )
+-
+-    int_enum = EnumChoiceField(
+-        IntEnum,
+-        blank=True,
+-        null=True
+-    )
+-
+-    date_enum = EnumChoiceField(
+-        DateEnum,
+-        blank=True,
+-        null=True
+-    )
+-
+     new_string_enum = models.CharField(
+         max_length=13,
+-        choices=NewStringEnum.choices,
++        choices=StringEnum.choices,
+         blank=True,
+         null=True
+     )
+ 
+     new_int_enum = models.IntegerField(
+-        choices=NewIntEnum.choices,
++        choices=IntEnum.choices,
+         blank=True,
+         null=True
+     )
+ 
+     new_date_enum = models.DateField(
+-        choices=NewDateEnum.choices,
++        choices=DateEnum.choices,
+         blank=True,
+         null=True
+     )
 ```
 
 **Run `python manage.py makemigrations`. This will generate `RemoveField` operations towards the old fields.**
