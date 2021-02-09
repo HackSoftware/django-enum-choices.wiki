@@ -328,35 +328,15 @@ If that's the case, depending on the approach you've taken from the docs (https:
 
 - If you've defined your `list_filter` fields with the `EnumChoiceListFilter` class, simply remove it and take the field name out of the tuple:
 
-<table>
-<tr>
-<th>Before</th>
-<th>After</th>
-</tr>
-<tr>
-<td>
-
-```python
-@admin.register(MyModel)
-class MyModelAdmin(admin.ModelAdmin):
-    list_filter = [(
-        'enumerated_field',
-        EnumChoiceListFilter
-    )]
 ```
-
-</td>
-<td>
-
-```python
-@admin.register(MyModel)
-class MyModelAdmin(admin.ModelAdmin):
-    list_filter = ('enumerated_field', )
+ @admin.register(MyModel)
+ class MyModelAdmin(admin.ModelAdmin):
+-    list_filter = [(
+-        'enumerated_field',
+-        EnumChoiceListFilter
+-    )]
++    list_filter = ('enumerated_field', )
 ```
-
-</td>
-</tr>
-</table>
 
 - If you've taken the second approach using the `DJANGO_ENUM_CHOICES_REGISTER_LIST_FILTER`, just remove the variable from your settings.
 
@@ -365,95 +345,35 @@ class MyModelAdmin(admin.ModelAdmin):
 - `forms.ModelForm`s don't require any changes
 - `forms.Form`s need their `EnumChoiceFields` changed to `forms.ChoiceField`:
 
-<table>
-<tr>
-<th>Before</th>
-<th>After</th>
-</tr>
-<tr>
-<td>
-
-```python
-class CustomForm(forms.Form):
-    string_enum = EnumChoiceField(StringEnum)
-    int_enum = EnumChoiceField(IntEnum)
-    date_enum = EnumChoiceField(DateEnum)
+```diff
+ class CustomForm(forms.Form):
+-    string_enum = EnumChoiceField(StringEnum)
+-    int_enum = EnumChoiceField(IntEnum)
+-    date_enum = EnumChoiceField(DateEnum)
++    string_enum = forms.ChoiceField(choices=StringEnum.choices)
++    int_enum = forms.ChoiceField(choices=IntEnum.choices)
++    date_enum = forms.ChoiceField(choices=DateEnum.choices)
 ```
-
-</td>
-<td>
-
-```python
-class CustomForm(forms.Form):
-    string_enum = forms.ChoiceField(choices=StringEnum.choices)
-    int_enum = forms.ChoiceField(choices=IntEnum.choices)
-    date_enum = forms.ChoiceField(choices=DateEnum.choices)
-```
-
-</td>
-</tr>
-</table>
 
 ## Serializers
 - For `serializers.Seralizer` all `EnumChoiceFields` need to be replaced with `serializers.ChoiceField`s:
 
-<table>
-<tr>
-<th>Before</th>
-<th>After</th>
-</tr>
-<tr>
-<td>
-
-```python
-    class InputSerializer(serializers.Serializer):
-        string_enum = EnumChoiceField(StringEnum)
-        int_enum = EnumChoiceField(IntEnum)
-        date_enum = EnumChoiceField(DateEnum)
+```diff
+ class InputSerializer(serializers.Serializer):
+-    string_enum = EnumChoiceField(StringEnum)
+-    int_enum = EnumChoiceField(IntEnum)
+-    date_enum = EnumChoiceField(DateEnum)
++    string_enum = serializers.ChoiceField(choices=StringEnum.choices)
++    int_enum = serializers.ChoiceField(choices=IntEnum.choices)
++    date_enum = serializers.ChoiceField(choices=DateEnum.choices)
 ```
-
-</td>
-<td>
-
-```python
-    class InputSerializer(serializers.Serializer):
-        string_enum = serializers.ChoiceField(choices=StringEnum.choices)
-        int_enum = serializers.ChoiceField(choices=IntEnum.choices)
-        date_enum = serializers.ChoiceField(choices=DateEnum.choices)
-```
-
-</td>
-</tr>
-</table>
 
 - For `serializer.ModelSerializer` the `EnumChoiceModelSerializerMixin` needs to be removed:
 
-
-<table>
-<tr>
-<th>Before</th>
-<th>After</th>
-</tr>
-<tr>
-<td>
-
-```python
-    class InputSerializer(EnumChoiceModelSerializerMixin, serializers.ModelSerializer):
-        class Meta:
-            model = CustomModel
-            fields = ('string_enum', 'int_enum', 'date_enum')
+```diff
+-class InputSerializer(EnumChoiceModelSerializerMixin, serializers.ModelSerializer):
++class InputSerializer(serializers.ModelSerializer):
+     class Meta:
+         model = CustomModel
+         fields = ('string_enum', 'int_enum', 'date_enum')
 ```
-
-</td>
-<td>
-
-```python
-    class InputSerializer(serializers.ModelSerializer):
-        class Meta:
-            model = CustomModel
-            fields = ('string_enum', 'int_enum', 'date_enum')
-```
-
-</td>
-</tr>
-</table>
