@@ -141,7 +141,8 @@ However, we need to preserve our old ones because we still need them in order to
 +        choices=NewDateEnum.choices,
 +        blank=True,
 +        null=True
-+    )```
++    )
+```
 
 **Run `python manage.py makemigrations` and `python manage.py migrate` to apply the changes to the models.**
 
